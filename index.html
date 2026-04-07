@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SplitWise Lite | Smart Expense Splitter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <p class="eyebrow">Neev AI Assignment</p>
+        <h1>SplitWise Lite</h1>
+        <p class="lede">A lightweight shared-expense tracker for trips, flats, and teams.</p>
+      </div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Groups</h2>
+          <button id="seedDataBtn" class="ghost-button" type="button">Load demo</button>
+        </div>
+        <form id="groupForm" class="stacked-form">
+          <label>
+            Group name
+            <input id="groupName" name="groupName" type="text" placeholder="Goa Trip" required>
+          </label>
+          <button type="submit">Create group</button>
+        </form>
+        <div id="groupList" class="group-list"></div>
+      </section>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero-card">
+        <div>
+          <p class="eyebrow">Smart Expense Splitter</p>
+          <h2 id="activeGroupTitle">Create a group to begin</h2>
+          <p id="activeGroupMeta" class="muted">Track payments, split costs equally or custom, and see settlements instantly.</p>
+        </div>
+        <div class="hero-actions">
+          <span class="badge">Real-time balances</span>
+          <span class="badge">Equal/custom splits</span>
+          <span class="badge">AI-style insights</span>
+        </div>
+      </section>
+
+      <section id="emptyState" class="empty-state">
+        <h3>No group selected</h3>
+        <p>Create your first group from the sidebar to add members and expenses.</p>
+      </section>
+
+      <div id="dashboard" class="dashboard hidden">
+        <section class="metrics-grid" id="metricsGrid"></section>
+
+        <section class="content-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Members</h2>
+              <span class="muted" id="memberCount">0 people</span>
+            </div>
+            <form id="memberForm" class="inline-form">
+              <input id="memberName" name="memberName" type="text" placeholder="Add a member" required>
+              <button type="submit">Add member</button>
+            </form>
+            <div id="memberList" class="member-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Add expense</h2>
+              <span class="muted">Split equally or custom</span>
+            </div>
+            <form id="expenseForm" class="stacked-form">
+              <label>
+                Description
+                <input id="expenseDescription" name="description" type="text" placeholder="Dinner at Tito's" required>
+              </label>
+
+              <div class="form-row">
+                <label>
+                  Amount
+                  <input id="expenseAmount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+                </label>
+                <label>
+                  Paid by
+                  <select id="expensePayer" name="payer" required></select>
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label>
+                  Date
+                  <input id="expenseDate" name="date" type="date" required>
+                </label>
+                <label>
+                  Category
+                  <select id="expenseCategory" name="category">
+                    <option value="auto">Auto-detect</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Stay">Stay</option>
+                    <option value="Utilities">Utilities</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+              </div>
+
+              <label>
+                Split type
+                <select id="splitType" name="splitType">
+                  <option value="equal">Equal split</option>
+                  <option value="custom">Custom amount split</option>
+                </select>
+              </label>
+
+              <fieldset class="participant-box">
+                <legend>Participants</legend>
+                <div id="participantChecklist" class="participant-list"></div>
+              </fieldset>
+
+              <div id="customSplitBox" class="custom-split-box hidden">
+                <div class="panel-header">
+                  <h3>Custom split values</h3>
+                  <span class="muted" id="customSplitHint">Enter exact amounts for each participant.</span>
+                </div>
+                <div id="customSplitInputs" class="custom-split-inputs"></div>
+              </div>
+
+              <button type="submit">Save expense</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Balances</h2>
+              <span class="muted">Who is owed and who owes</span>
+            </div>
+            <div id="balanceList" class="balance-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Settlements</h2>
+              <span class="muted">Simplified debt summary</span>
+            </div>
+            <div id="settlementList" class="settlement-list"></div>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="panel wide-panel">
+            <div class="panel-header">
+              <h2>Expense log</h2>
+              <span class="muted">Recent shared expenses</span>
+            </div>
+            <div id="expenseList" class="expense-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Smart insights</h2>
+              <span class="muted">AI-style categorization and trends</span>
+            </div>
+            <div id="insightList" class="insight-list"></div>
+            <div id="categoryChart" class="category-chart"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <template id="metricCardTemplate">
+    <article class="metric-card">
+      <p class="metric-label"></p>
+      <h3 class="metric-value"></h3>
+      <p class="metric-subtext"></p>
+    </article>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
